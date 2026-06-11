@@ -1,0 +1,30 @@
+﻿@model Dark_Souls_1_Wiki.Models.Review
+
+@{
+    ViewData["Title"] = "Leave a Message";
+}
+
+<div class="container my-5 text-light d-flex justify-content-center">
+    <div class="card bg-dark border-warning shadow-lg p-5" style="max-width: 600px; width: 100%;">
+        <h2 class="text-warning text-center mb-4" style="font-family: 'Georgia', serif; letter-spacing: 2px;">Leave a Message</h2>
+        <p class="text-muted text-center fst-italic mb-4">Your sign will be visible to other worlds as: <strong class="text-info">@User.Identity?.Name</strong></p>
+        <hr class="bg-warning mb-4" />
+
+        <form asp-action="Create" method="post">
+            <input type="hidden" asp-for="BossId" />
+            <input type="hidden" asp-for="WeaponId" />
+            <input type="hidden" asp-for="ArmorId" />
+            <input type="hidden" asp-for="LocationId" />
+
+            <div class="form-group mb-4">
+                <label asp-for="Content" class="control-label text-warning mb-2">Message</label>
+                <textarea asp-for="Content" class="form-control bg-dark text-light border-secondary" rows="5" placeholder="Write your message here..." required></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning fw-bold py-2" style="letter-spacing: 2px;">WRITE MESSAGE</button>
+            </div>
+        </form>
+    </div>
+</div>

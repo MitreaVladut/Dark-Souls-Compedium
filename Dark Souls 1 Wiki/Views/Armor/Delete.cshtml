@@ -1,0 +1,38 @@
+﻿@model Dark_Souls_1_Wiki.Models.Armor
+
+@{
+    ViewData["Title"] = "Delete Armor";
+}
+
+<div class="container my-5 text-light">
+    <h1 class="text-danger text-shadow">Delete Armor</h1>
+    <h3 class="text-warning">Are you sure you want to delete this armor set?</h3>
+    <hr class="bg-warning" />
+
+    <div class="row mt-4">
+        <div class="col-md-4 text-center">
+            <img src="/images/armor/@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded border border-danger mb-3" />
+        </div>
+        <div class="col-md-8">
+            <dl class="row">
+                <dt class="col-sm-3 text-warning">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3 text-warning">Type</dt>
+                <dd class="col-sm-9">@Model.Type</dd>
+
+                <dt class="col-sm-3 text-warning">Weight</dt>
+                <dd class="col-sm-9">@Model.Weight</dd>
+                
+                <dt class="col-sm-3 text-warning">Location</dt>
+                <dd class="col-sm-9">@Model.Location</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                <a asp-action="Index" class="btn btn-outline-light ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

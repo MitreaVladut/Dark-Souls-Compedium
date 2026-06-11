@@ -1,0 +1,64 @@
+﻿@model Dark_Souls_1_Wiki.Models.Weapon
+
+@{
+    ViewData["Title"] = "Forge New Weapon";
+}
+
+<div class="container my-5 text-light">
+    <h1 class="text-warning text-shadow">Forge New Weapon</h1>
+    <hr class="bg-warning" />
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="control-label text-warning"></label>
+                    <input asp-for="Name" class="form-control bg-dark text-light border-secondary" required />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="Type" class="control-label text-warning"></label>
+                            <input asp-for="Type" class="form-control bg-dark text-light border-secondary" placeholder="e.g. Slash/Thrust" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="Damage" class="control-label text-warning"></label>
+                            <input asp-for="Damage" class="form-control bg-dark text-light border-secondary" placeholder="e.g. 130" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="CategoryId" class="control-label text-warning">Category</label>
+                            <select asp-for="CategoryId" class="form-control bg-dark text-light border-secondary" asp-items="ViewBag.CategoryId">
+                                <option value="">-- Select Category --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="control-label text-warning"></label>
+                    <textarea asp-for="Description" class="form-control bg-dark text-light border-secondary" rows="4"></textarea>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="ImageUrl" class="control-label text-warning">Image Path</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-muted border-secondary">/images/weapons/</span>
+                        <input asp-for="ImageUrl" class="form-control bg-dark text-light border-secondary" placeholder="filename.png" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-warning px-4">Forge Weapon</button>
+                    <a asp-action="Index" class="btn btn-outline-light ms-2">Back to Arsenal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@model Dark_Souls_1_Wiki.Models.Location
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container my-5 text-light">
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="text-warning text-shadow">@Model.Name</h1>
+            <p class="text-muted"><i class="bi bi-signpost-split"></i> Connected To: @Model.ConnectedTo</p>
+            
+            <img src="/images/locations/@Model.ImageUrl"
+                 class="img-fluid rounded border border-warning mb-4 w-100 shadow"
+                 alt="@Model.Name"
+                 style="max-height: 450px; object-fit: cover; object-position: center;"
+                 onerror="this.src='https://via.placeholder.com/800x450?text=No+Image';">
+
+            <h4 class="text-warning border-bottom border-secondary pb-2">Lore & Description</h4>
+            <p style="font-size: 1.1rem; line-height: 1.6;">@Model.Description</p>
+            
+            <h4 class="text-warning border-bottom border-secondary pb-2 mt-4">Key Features</h4>
+            <p>@Model.KeyFeatures</p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-dark border-warning sticky-top mb-4" style="top: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title text-warning border-bottom border-secondary pb-2">Actions</h5>
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-info">Edit Location</a>
+                        <a asp-action="Index" class="btn btn-outline-light">Back to Map</a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-warning border-bottom border-secondary pb-2">Traveler Notes</h4>
+                <a asp-controller="Review" asp-action="Create" asp-route-locationId="@Model.Id" class="btn btn-warning w-100 mb-3">Leave a Note</a>
+                
+                @if (Model.Reviews != null && Model.Reviews.Any())
+                {
+                    <div class="row g-4 mb-5">
+                        @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+                        {
+                            <div class="col-12">
+                                <div class="card bg-transparent border-warning rounded-0">
+                                    <div class="card-body p-4">
+                                        <h5 class="text-warning mb-3 border-bottom border-warning pb-2 d-inline-block" style="font-family: 'Georgia', serif;">
+                                            Message from: <span class="text-light">@review.AuthorNickname</span>
+                                        </h5>
+
+                                        @if (User.Identity != null && User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.Identity.Name == review.AuthorNickname))
+                                        {
+                                            <a asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" class="btn btn-sm btn-outline-danger" title="Discard Message">
+                                                Discard
+                                            </a>
+                                        }
+
+                                        <p class="text-light mt-2" style="font-size: 1.1rem; line-height: 1.6; font-style: italic;">
+                                            "@review.Content"
+                                        </p>
+
+                                        <div class="mt-4 pt-2">
+                                            <span class="text-warning" style="font-style: italic; font-size: 0.9rem; opacity: 0.8;">
+                                                Posted on @review.CreatedAt.ToString("dd/MM/yyyy")
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="card bg-transparent border-warning p-5 text-center rounded-0 mb-5">
+                        <p class="text-warning fst-italic mb-0" style="opacity: 0.7;">No messages have been left here yet.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

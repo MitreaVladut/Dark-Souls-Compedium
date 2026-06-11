@@ -1,0 +1,51 @@
+﻿@model Dark_Souls_1_Wiki.Models.Location
+
+@{
+    ViewData["Title"] = "Add Location";
+}
+
+<div class="container my-5 text-light">
+    <h1 class="text-warning text-shadow">Discover New Location</h1>
+    <hr class="bg-warning" />
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="control-label text-warning"></label>
+                    <input asp-for="Name" class="form-control bg-dark text-light border-secondary" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="KeyFeatures" class="control-label text-warning"></label>
+                    <input asp-for="KeyFeatures" class="form-control bg-dark text-light border-secondary" placeholder="e.g. Poison swamp, Illusory walls" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ConnectedTo" class="control-label text-warning"></label>
+                    <input asp-for="ConnectedTo" class="form-control bg-dark text-light border-secondary" placeholder="e.g. Undead Burg, Darkroot Garden" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="control-label text-warning"></label>
+                    <textarea asp-for="Description" class="form-control bg-dark text-light border-secondary" rows="4"></textarea>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="ImageUrl" class="control-label text-warning">Image Path</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-muted border-secondary">/image/locations/</span>
+                        <input asp-for="ImageUrl" class="form-control bg-dark text-light border-secondary" placeholder="filename.jpg" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-warning px-4">Add Location</button>
+                    <a asp-action="Index" class="btn btn-outline-light ms-2">Back to Map</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

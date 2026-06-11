@@ -1,0 +1,81 @@
+﻿@model Dark_Souls_1_Wiki.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Join the Covenant";
+}
+
+<style>
+    .auth-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 80%), url('/images/BONFIRE.jpg') center/cover no-repeat;
+        z-index: -1;
+        filter: grayscale(30%) contrast(120%);
+    }
+
+    .auth-card {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 215, 0, 0.1);
+        border-radius: 4px;
+    }
+
+    .form-control {
+        background-color: rgba(20,20,20,0.7) !important;
+        border: 1px solid #555 !important;
+    }
+
+        .form-control:focus {
+            border-color: #FFD700 !important;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3) !important;
+        }
+</style>
+
+<div class="auth-bg"></div>
+
+<div class="container my-5 text-light flex-grow-1 d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card auth-card p-5" style="max-width: 550px; width: 100%;">
+        <div class="text-center mb-4">
+            <i class="bi bi-fire text-warning" style="font-size: 3rem; filter: drop-shadow(0 0 10px #ff4500);"></i>
+            <h2 class="text-warning text-shadow mt-2" style="font-family: 'Georgia', serif; letter-spacing: 3px;">Join the Covenant</h2>
+            <p class="text-muted fst-italic">Engrave your name into the annals of Lordran.</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="All" class="text-danger fw-bold mb-3 small"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="UserName" class="control-label text-warning small text-uppercase" style="letter-spacing: 1px;"></label>
+                <input asp-for="UserName" class="form-control text-light py-2" placeholder="e.g. SolaireOfAstora" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="control-label text-warning small text-uppercase" style="letter-spacing: 1px;"></label>
+                <input asp-for="Email" class="form-control text-light py-2" placeholder="name@lordran.com" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Password" class="control-label text-warning small text-uppercase" style="letter-spacing: 1px;"></label>
+                <input asp-for="Password" class="form-control text-light py-2" required />
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="ConfirmPassword" class="control-label text-warning small text-uppercase" style="letter-spacing: 1px;"></label>
+                <input asp-for="ConfirmPassword" class="form-control text-light py-2" required />
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-warning fw-bold py-2" style="letter-spacing: 3px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);">IGNITE SOUL</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-secondary">
+            <p class="text-muted fst-italic mb-2">Already bound to the flame?</p>
+            <a asp-action="Login" class="btn btn-outline-light btn-sm px-4">Rest at Bonfire</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Dark_Souls_1_Wiki.Models.Location>
+
+@{
+    ViewData["Title"] = "World of Lordran";
+}
+
+<div class="container my-5">
+    <h1 class="text-center text-warning text-shadow mb-4">World of Lordran</h1>
+    <p class="text-center text-muted mb-5">Explore the interconnected lands of the ancient lords.</p>
+
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-6">
+            <form asp-action="Index" method="get" class="d-flex">
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                       class="form-control bg-dark text-warning border-warning me-2"
+                       placeholder="Search location by name or feature..." />
+                <button type="submit" class="btn btn-warning">Search</button>
+                <a asp-action="Index" class="btn btn-outline-light ms-2">Clear</a>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center mb-5">
+        <a asp-action="Create" class="btn btn-outline-warning px-4">Discover New Location</a>
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var loc in Model)
+        {
+            <div class="col">
+                <div class="card bg-dark border-secondary h-100 shadow-sm category-card">
+                    <img src="/images/locations/@loc.ImageUrl"
+                         class="card-img-top"
+                         alt="@loc.Name"
+                         style="height: 220px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/300x220?text=No+Image';">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-warning">@loc.Name</h5>
+                        <p class="card-text text-muted small fw-bold">Features: @loc.KeyFeatures</p>
+                        
+                        <div class="mt-auto pt-3 d-flex justify-content-between">
+                            <a asp-action="Details" asp-route-id="@loc.Id" class="btn btn-sm btn-warning">Details</a>
+                            <div>
+                                @if (User.IsInRole("Admin")){
+                                    <a asp-action="Edit" asp-route-id="@loc.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@loc.Id" class="btn btn-sm btn-outline-warning">Delete</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

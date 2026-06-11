@@ -1,0 +1,26 @@
+﻿@model Dark_Souls_1_Wiki.Models.Review
+
+@{
+    ViewData["Title"] = "Erase Message";
+}
+
+<div class="container my-5 d-flex justify-content-center">
+    <div class="card bg-dark border-danger shadow-lg p-4" style="max-width: 600px; width: 100%;">
+        <div class="text-center mb-4">
+            <h2 class="text-danger text-shadow mb-3" style="font-family: 'Georgia', serif; letter-spacing: 2px;">Erase Message?</h2>
+            <p class="text-light fst-italic">Are you certain you wish to wipe this sign from the world?</p>
+        </div>
+
+        <div class="card bg-transparent border-secondary p-4 mb-4">
+            <h5 class="text-info mb-3">Author: <span class="text-light">@Model.AuthorNickname</span></h5>
+            <p class="text-warning fst-italic mb-0">"@Model.Content"</p>
+            <small class="text-muted mt-3 d-block">Scribed on: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+        </div>
+
+        <form asp-action="Delete" method="post" class="d-flex justify-content-between">
+            <input type="hidden" asp-for="Id" />
+            <a href="javascript:history.back()" class="btn btn-outline-light px-4">Cancel</a>
+            <button type="submit" class="btn btn-danger fw-bold px-4" style="letter-spacing: 1px;">Confirm Erasure</button>
+        </form>
+    </div>
+</div>

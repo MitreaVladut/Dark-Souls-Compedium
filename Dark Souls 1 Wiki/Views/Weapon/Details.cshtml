@@ -1,0 +1,62 @@
+﻿@model Dark_Souls_1_Wiki.Models.Weapon
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container my-5">
+    <img src="/images/weapons/@Model.ImageUrl"
+         alt="@Model.Name"
+         class="img-fluid rounded border border-warning"
+         onerror="this.src='https://via.placeholder.com/600x400?text=No+Image';" />
+    <h1>@Model.Name</h1>
+    <p><strong>Type:</strong> @Model.Type</p>
+    <p><strong>Damage:</strong> @Model.Damage</p>
+    <p>@Model.Description</p>
+    <a asp-action="Index" class="btn btn-secondary">Back to Arsenal</a>
+</div>
+
+<a asp-controller="Review" asp-action="Create" asp-route-weaponId="@Model.Id" class="btn btn-warning">
+    Leave a Review
+</a>
+<hr />
+<h3 class="text-warning">Community Reviews</h3>
+@if (Model.Reviews != null && Model.Reviews.Any())
+{
+    <div class="row g-4 mb-5">
+        @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+        {
+            <div class="col-12">
+                <div class="card bg-transparent border-warning rounded-0">
+                    <div class="card-body p-4">
+                        <h5 class="text-warning mb-3 border-bottom border-warning pb-2 d-inline-block" style="font-family: 'Georgia', serif;">
+                            Message from: <span class="text-light">@review.AuthorNickname</span>
+                        </h5>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.Identity.Name == review.AuthorNickname))
+                        {
+                            <a asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" class="btn btn-sm btn-outline-danger" title="Discard Message">
+                                Discard
+                            </a>
+                        }
+
+                        <p class="text-light mt-2" style="font-size: 1.1rem; line-height: 1.6; font-style: italic;">
+                            "@review.Content"
+                        </p>
+
+                        <div class="mt-4 pt-2">
+                            <span class="text-warning" style="font-style: italic; font-size: 0.9rem; opacity: 0.8;">
+                                Posted on @review.CreatedAt.ToString("dd/MM/yyyy")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="card bg-transparent border-warning p-5 text-center rounded-0 mb-5">
+        <p class="text-warning fst-italic mb-0" style="opacity: 0.7;">No messages have been left here yet.</p>
+    </div>
+}

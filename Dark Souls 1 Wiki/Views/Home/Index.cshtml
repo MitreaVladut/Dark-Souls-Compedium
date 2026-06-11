@@ -1,0 +1,324 @@
+﻿@{
+    ViewData["Title"] = "Lordran Compendium";
+}
+
+<style>
+
+    #splash-screen {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.8)), url('/images/BONFIRE.jpg');
+        background-size: cover; background-position: center; z-index: 9999;
+        transition: opacity 2s ease; cursor: pointer;
+        display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 12vh;
+    }
+
+    .splash-text {
+        font-family: 'Georgia', serif; font-style: italic; font-size: 3.5rem; letter-spacing: 2px; color: #FFD700;
+        text-shadow: 2px 4px 10px rgba(0,0,0,1), 0 0 30px rgba(0,0,0,0.8);
+        animation: pulseText 2s infinite alternate; margin: 0;
+    }
+
+    .splash-subtext {
+        font-size: 0.9rem; letter-spacing: 4px; color: rgba(255, 255, 255, 0.5);
+        margin-top: 3rem; text-transform: uppercase; animation: blinkText 2s infinite;
+    }
+
+    
+    @@keyframes pulseText {
+        from { opacity: 0.8; filter: brightness(1); }
+        to { opacity: 1; filter: brightness(1.3); }
+    }
+    @@keyframes blinkText { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+    
+    .glass-panel {
+        background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 215, 0, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    .interactive-card {
+        cursor: pointer; background: rgba(15, 15, 15, 0.8); border: 1px solid rgba(255, 215, 0, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .interactive-card:hover { transform: translateY(-10px) scale(1.02); border-color: rgba(255, 215, 0, 0.8); }
+
+    .poster-card {
+        border-radius: 10px; overflow: hidden; position: relative; height: 350px; border: 1px solid #333;
+    }
+    .poster-card .bg-img {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background-size: cover; background-position: center; transition: transform 0.8s ease;
+    }
+    .poster-card:hover .bg-img { transform: scale(1.1); }
+    .poster-card .overlay {
+        position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+        background: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 100%);
+        display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px;
+    }
+
+    .fade-up-element {
+        opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-up-element.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+<div id="splash-screen">
+    <h2 class="splash-text text-center">"Prepare To Die..."</h2>
+    <p class="splash-subtext">[ Click to Enter ]</p>
+</div>
+
+<div class="container-fluid px-0" style="background: url('/images/Kiln_of_the_First_Flame.jpg') fixed center/cover; position: relative;">
+    <div style="background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.95) 100%);">
+        <div class="container d-flex flex-column" style="min-height: 90vh; padding-top: 10vh;">
+            
+            <div class="text-center mb-5 fade-up-element">
+                <h1 class="text-warning">Lordran Compendium</h1>
+                <p class="text-light">"Only in truth, the Lords will abandon their thrones, and the Unkindled will rise."</p>
+            </div>
+
+            <div id="central-display" class="flex-grow-1 d-flex justify-content-center align-items-center mb-5 fade-up-element" style="transition-delay: 0.2s; scroll-margin-top: 100px;">
+                <div id="display-content" class="text-center p-5 glass-panel rounded" style="max-width: 750px; width: 100%; transition: all 0.4s ease;">
+                    <h3 class="text-warning mb-3">"Seek the Bells of Awakening..."</h3>
+                    <p class="text-light">Select a path from the archives below to reveal its hidden lore.</p>
+                </div>
+            </div>
+
+            <div class="row mt-auto pb-4">
+                <div class="col-md-4 mb-3 fade-up-element" style="transition-delay: 0.3s;">
+                    <div class="card interactive-card h-100" onclick="showContent('bosses')">
+                        <div class="card-body text-center py-4">
+                            <h4 class="text-danger mb-2"><i class="bi bi-fire"></i> Lords of Cinder</h4>
+                            <p class="mb-0">Study the great foes that guard the Flame.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 fade-up-element" style="transition-delay: 0.4s;">
+                    <div class="card interactive-card h-100" onclick="showContent('weapons')">
+                        <div class="card-body text-center py-4">
+                            <h4 class="text-warning mb-2"><i class="bi bi-shield-sword"></i> Arsenal of War</h4>
+                            <p class="mb-0">Discover the tools required for survival.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 fade-up-element" style="transition-delay: 0.5s;">
+                    <div class="card interactive-card h-100" onclick="showContent('locations')">
+                        <div class="card-body text-center py-4">
+                            <h4 class="text-success mb-2"><i class="bi bi-geo-alt"></i> Lands of Old</h4>
+                            <p class="mb-0">Navigate the treacherous interconnected world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5" style="background-color: #080808;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-sm-6 fade-up-element">
+                <a href="@Url.Action("Index", "Boss")" class="text-decoration-none">
+                    <div class="poster-card shadow-lg">
+                        <div class="bg-img" style="background-image: url('/images/NITO.jpg');"></div>
+                        <div class="overlay"><h4 class="m-0 text-warning">Bosses</h4></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-sm-6 fade-up-element" style="transition-delay: 0.1s;">
+                <a href="@Url.Action("Index", "Weapon")" class="text-decoration-none">
+                    <div class="poster-card shadow-lg">
+                        <div class="bg-img" style="background-image: url('/images/Greataxe.jpg');"></div>
+                        <div class="overlay"><h4 class="m-0 text-info">Weapons</h4></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-sm-6 fade-up-element" style="transition-delay: 0.2s;">
+                <a href="@Url.Action("Index", "Armor")" class="text-decoration-none">
+                    <div class="poster-card shadow-lg">
+                        <div class="bg-img" style="background-image: url('/images/havel.jpg'); background-position: top center;"></div>
+                        <div class="overlay"><h4 class="m-0 text-light">Armor</h4></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-sm-6 fade-up-element" style="transition-delay: 0.3s;">
+                <a href="@Url.Action("Index", "Locations")" class="text-decoration-none">
+                    <div class="poster-card shadow-lg">
+                        <div class="bg-img" style="background-image: url('/images/Kiln_of_the_First_Flame.jpg');"></div>
+                        <div class="overlay"><h4 class="m-0 text-success">Locations</h4></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #030303; border-top: 1px solid #1a1a1a;">
+    <div class="container">
+        <div class="d-flex align-items-center mb-5 fade-up-element">
+            <div style="height: 1px; background: #FFD700; flex-grow: 1; opacity: 0.3;"></div>
+            <h2 class="text-center px-4" style="color: #FFD700;">Featured Guides</h2>
+            <div style="height: 1px; background: #FFD700; flex-grow: 1; opacity: 0.3;"></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 fade-up-element">
+                <div class="card glass-panel h-100 shadow-lg">
+                    <img src="/images/bosses/ornstein_smough.png" class="card-img-top" style="object-fit: cover; height: 220px;" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-warning">Ornstein & Smough</h5>
+                        <p class="text-light opacity-75 small flex-grow-1">The ultimate test of Anor Londo — strategies, weaknesses, drops and lore.</p>
+                        <a href="#" onclick="readScroll(event, 'ornstein')" class="btn btn-outline-warning w-100 mt-3">READ SCROLL</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 fade-up-element" style="transition-delay: 0.2s;">
+                <div class="card glass-panel h-100 shadow-lg">
+                    <img src="/images/bosses/gwyn.jpg" class="card-img-top" style="object-fit: cover; height: 220px;" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-warning">Gwyn, Lord of Cinder</h5>
+                        <p class="text-light opacity-75 small flex-grow-1">The final flame — prepare to face the fallen Lord of Sunlight.</p>
+                        <a href="#" onclick="readScroll(event, 'gwyn')" class="btn btn-outline-warning w-100 mt-3">READ SCROLL</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 fade-up-element" style="transition-delay: 0.4s;">
+                <div class="card glass-panel h-100 shadow-lg">
+                    <img src="/images/bosses/seath.png" class="card-img-top" style="object-fit: cover; height: 220px;" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-warning">Seath the Scaleless</h5>
+                        <p class="text-light opacity-75 small flex-grow-1">The mad duke of crystal — descend into madness and betrayal.</p>
+                        <a href="#" onclick="readScroll(event, 'seath')" class="btn btn-outline-warning w-100 mt-3">READ SCROLL</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const wikiData = {
+            'bosses': {
+                title: 'Lords of Cinder', color: 'text-danger',
+                text: 'From the decaying Asylum Demon to the fallen god Gwyn. Study their attack patterns, weaknesses, and the lore behind their existence.',
+                btnLink: '/Boss', btnText: 'Face the Lords'
+            },
+            'weapons': {
+                title: 'Arsenal of War', color: 'text-info',
+                text: 'A Hollow is only as strong as the titanite reinforcing their blade. Browse straight swords, massive ultra greatswords, and mystical catalysts.',
+                btnLink: '/Weapon', btnText: 'Explore the Armory'
+            },
+            'locations': {
+                title: 'Lands of Old', color: 'text-success',
+                text: 'Lordran is built upon layers of history. Descend into Blighttown, cross the precipices of Sen\'s Fortress, and arrive at Anor Londo.',
+                btnLink: '/Locations', btnText: 'Unveil the Map'
+            }
+        };
+
+        const scrollData = {
+            'ornstein': {
+                title: 'Ornstein & Smough', color: 'text-warning',
+                text: 'Captain of the Four Knights, Dragonslayer Ornstein, and the terrifying Executioner Smough stand as the ultimate trial in Anor Londo. They guard the illusion of Gwynevere, testing the Chosen Undead to see if they possess the strength to claim the Lordvessel.',
+                btnLink: '/Boss', btnText: 'Open Bestiary'
+            },
+            'gwyn': {
+                title: 'Gwyn, Lord of Sunlight', color: 'text-warning',
+                text: 'Once the Lord of Sunlight, Gwyn sacrificed himself to the First Flame to artificially prolong the Age of Fire. Now, he is but a hollow shell of his former glory, waiting in the Kiln of the First Flame to test the one who would replace him.',
+                btnLink: '/Boss', btnText: 'Open Bestiary'
+            },
+            'seath': {
+                title: 'Seath the Scaleless', color: 'text-warning',
+                text: 'Born without the scales of immortality, Seath betrayed his own kind out of envy. Granted the title of Duke by Gwyn, he descended into madness researching the Primordial Crystal, creating horrific crystal golems and magical monstrosities.',
+                btnLink: '/Boss', btnText: 'Open Bestiary'
+            }
+        };
+
+        function showContent(category) {
+            const displayBox = document.getElementById('display-content');
+            const data = wikiData[category];
+
+            displayBox.style.opacity = '0';
+            displayBox.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                displayBox.innerHTML = `
+                    <h2 class="${data.color} fw-bold mb-3">${data.title}</h2>
+                    <p class="text-light fs-6 mb-4 px-3">${data.text}</p>
+                    <a href="${data.btnLink}" class="btn btn-outline-warning rounded-0 px-5 py-2">${data.btnText}</a>
+                `;
+                displayBox.style.opacity = '1';
+                displayBox.style.transform = 'scale(1)'; 
+            }, 400);
+        }
+
+        function readScroll(event, bossKey) {
+            event.preventDefault(); 
+            const displayBox = document.getElementById('display-content');
+            const data = scrollData[bossKey];
+
+            document.getElementById('central-display').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            displayBox.style.opacity = '0';
+            displayBox.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                displayBox.innerHTML = `
+                    <div class="d-flex align-items-center mb-3 justify-content-center">
+                        <h2 class="${data.color} fw-bold m-0">${data.title}</h2>
+                    </div>
+                    <hr class="border-warning opacity-50 mb-4" style="width: 80%; margin: 0 auto;">
+                    <p class="text-light fs-6 mb-4 px-3 fst-italic" style="text-align: justify;">"${data.text}"</p>
+                    <a href="${data.btnLink}" class="btn btn-outline-warning rounded-0 px-5 py-2">${data.btnText}</a>
+                `;
+                displayBox.style.opacity = '1';
+                displayBox.style.transform = 'scale(1)'; 
+            }, 400);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const splashScreen = document.getElementById('splash-screen');
+            const bonfireSound = new Audio('/audio/bonfire-lit.mp3');
+            bonfireSound.volume = 0.4;
+
+            if (splashScreen) {
+                splashScreen.addEventListener('click', function startSequence(e) {
+
+                    const fireX = window.innerWidth / 2;
+                    const fireY = window.innerHeight * 0.85;
+                    
+                    for (let i = 0; i < 80; i++) {
+                        const spark = document.createElement('div');
+                        spark.classList.add('click-spark');
+                        spark.style.left = fireX + 'px';
+                        spark.style.top = fireY + 'px';
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = Math.random() * 120 + 30; 
+                        spark.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                        spark.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                        document.body.appendChild(spark);
+                        setTimeout(() => spark.remove(), 800);
+                    }
+
+                    bonfireSound.play().catch(e => console.log("Audio error:", e));
+
+                    splashScreen.style.opacity = '0';
+                    splashScreen.style.pointerEvents = 'none';
+
+                    setTimeout(() => {
+                        splashScreen.style.display = 'none';
+                    }, 2000);
+
+                    splashScreen.removeEventListener('click', startSequence);
+                });
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.fade-up-element').forEach(el => observer.observe(el));
+        });
+    </script>
+}
